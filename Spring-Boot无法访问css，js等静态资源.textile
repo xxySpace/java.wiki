@@ -1,0 +1,13 @@
+原因：
+spring boot框架里面包括了很多spring框架大家族的默认配置文件，其中的springmvc配置文件中有对静态资源的限制和拦截。如果静态文件没有放在框架默认的或者自己之后手动添加的扫描路径下，那么框架是会对这些静态资源进行拦截从而导致页面找不到相关的资源。
+spring boot对静态资源的默认扫描路径是：
+classpath:/static
+classpath:/public
+classpath:/resources
+classpath:/META-INF/resources
+解决方法：
+修改spring-boot的配置文件application.properties文件。直接设置静态资源目录spring.mvc.static-path-pattern=/static/**，/static/** 的意思是将static下的所有文件夹及相关子文件夹都添加进扫描路径，那么修改之后重启项目就可以对static下的静态资源进行分类而且访问的时候不会出现404了。而spring.resources.static-locations的作用则是指寻找的路径，先去找templates目录，如果不存在再去找static目录，通过这个来设置默认的静态资源路径。
+<pre><code>
+spring.mvc.static-path-pattern=/static/**
+spring.resources.static-locations=classpath:/templates/,classpath:/static/
+</code></pre>
