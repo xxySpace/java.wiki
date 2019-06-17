@@ -1,0 +1,32 @@
+SpringBoot进行web开发的过程中，在src/main/resources下面有static和templates两个文件夹，区别在于springboot默认static中放静态页面，而templates中放动态页面。
+静态页面：
+ 这里我们直接在static放一个hello.html,然后直接输入http://localhost:8080/hello.html便能成功访问，也可以通过controller跳转：
+<pre><code>
+@Controller
+public class HelloController {
+    @RequestMapping("/Hi")
+    public String sayHello() {
+        return "hello.html";
+    }
+}
+</code></pre>
+然后输入http://localhost:8080/Hi就可以成功访问
+动态页面：
+动态页面需要先请求服务器，访问后台应用程序，然后再转向到页面，比如访问JSP。spring boot建议不要使用JSP，默认使用Thymeleaf来做动态页面。
+现在pom中要添加Thymeleaf组件
+<pre><code>
+<dependency>  
+    <groupId>org.springframework.boot</groupId>  
+    <artifactId>spring-boot-starter-thymeleaf</artifactId>  
+</dependency>  
+</code></pre>
+设置controller
+<pre><code>
+@Controller
+public class HelloController {
+    @RequestMapping("/Hi")
+    public String sayHello() {
+        return "hello";
+    }   
+}
+</code></pre>
